@@ -31,9 +31,9 @@ import java_cup.runtime.Symbol;
     }
 
     /*
-     * Objetivo: crear un Symbol sin lexema (palabras reservadas, operadores y símbolos).
-     * Entradas: tipo (constante de sym).
-     * Salidas: Symbol (left = línea, right = columna, ambas desde 1; value = null).
+     * Objetivo: crear un Symbol obteniendo el lexema automáticamente mediante yytext().
+     * Entradas: tipo del token (constante de sym).
+     * Salidas: Symbol (tipo, lexema, línea y columna).
      * Restricciones: el lexema se puede consultar con yytext() justo después del token.
      */
     private Symbol token(int tipo) {
