@@ -6,7 +6,8 @@ import java_cup.runtime.Symbol;
 
 /*
  * Objetivo: programa principal. Lee un archivo fuente, escribe en un archivo de
- *           salida cada token (tipo, lexema, línea, columna) y los errores léxicos.
+ *           salida cada token (tipo, número de tipo, lexema, línea, columna) y los
+ *           errores léxicos.
  * Entradas: args[0] = archivo fuente, args[1] = archivo de salida.
  * Salidas: archivo de salida con una línea por token o error; por consola,
  *          los tipos de token definidos en sym que no aparecieron en la prueba.
@@ -20,6 +21,10 @@ public class Main {
             return;
         }
         Set<String> vistos = new HashSet<>();
+        if (!new File(args[0]).isFile()) {
+            System.out.println("No se encontró el archivo fuente: " + args[0]);
+            return;
+        }
         try (Reader in = new InputStreamReader(new FileInputStream(args[0]), "UTF-8");
              PrintWriter out = new PrintWriter(new OutputStreamWriter(
                      new FileOutputStream(args[1]), "UTF-8"))) {
@@ -35,7 +40,9 @@ public class Main {
                 if (s.sym != sym.EOF) {
                     String tipo = nombre(s.sym);
                     vistos.add(tipo);
-                    out.printf("%s\t%s\t%d\t%d%n", tipo, s.value, s.left, s.right);
+                    // El lexema se toma de yytext(): vale para todos los tokens,
+                    // aunque el Symbol de palabras reservadas y símbolos no lleve valor
+                    out.printf("%s(%d)\t%s\t%d\t%d%n", tipo, s.sym, lexer.yytext(), s.left, s.right);
                 }
             } while (s.sym != sym.EOF);
         }
