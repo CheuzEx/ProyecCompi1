@@ -1,11 +1,4 @@
 
-/*
- * Objetivo: declarar los terminales del lenguaje.
- * Entradas: tokens definidos en lenguaje.flex.
- * Salidas: constantes para la clase sym.java.
- * Restricciones: los nombres deben coincidir con JFlex.
- */
-
 import java_cup.runtime.*;
 
 // Palabras reservadas
@@ -18,13 +11,10 @@ terminal SHOW, GET, POT, MOD;
 terminal INT, FLOAT_TIPO, BOOLEAN, CHAR_TIPO;
 terminal STRING_TIPO, TRUE, FALSE;
 
-// Delimitadores
+// Delimitadores y asignación
 terminal FIN_EXPR, PAREN_IZQ, PAREN_DER;
 terminal BLOQUE_IZQ, BLOQUE_DER;
-terminal CORCHETE_IZQ, CORCHETE_DER, COMA;
-
-// Asignación
-terminal ASIG;
+terminal CORCHETE_IZQ, CORCHETE_DER, COMA, ASIG;
 
 // Operadores aritméticos
 terminal INC, DEC, DIV_ENTERA, SUMA, RESTA, MULT, DIV;
@@ -39,6 +29,11 @@ terminal AND, OR, NOT;
 // Literales e identificadores
 terminal String FLOTANTE, ENTERO, CHAR_LIT, STRING_LIT, ID;
 
-// Símbolo inicial
+// No terminal inicial
 non terminal inicio;
+
+// Símbolo de arranque
 start with inicio;
+
+// Producción vacía para la fase de análisis léxico
+inicio ::= ;
