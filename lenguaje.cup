@@ -1,0 +1,39 @@
+
+import java_cup.runtime.*;
+
+// Palabras reservadas
+terminal GLOB, LOC, GIFT, NAVIDAD, COAL;
+terminal IF, ELIF, ELSE, LOOP, EXIT, WHEN, END;
+terminal SWITCH, CASE, DEFAULT, RETURN, BREAK;
+terminal SHOW, GET, POT, MOD;
+
+// Tipos de datos y booleanos
+terminal INT, FLOAT_TIPO, BOOLEAN, CHAR_TIPO;
+terminal STRING_TIPO, TRUE, FALSE;
+
+// Delimitadores y asignación
+terminal FIN_EXPR, PAREN_IZQ, PAREN_DER;
+terminal BLOQUE_IZQ, BLOQUE_DER;
+terminal CORCHETE_IZQ, CORCHETE_DER, COMA, ASIG;
+
+// Operadores aritméticos
+terminal INC, DEC, DIV_ENTERA, SUMA, RESTA, MULT, DIV;
+
+// Operadores relacionales
+terminal MENOR_IGUAL, MAYOR_IGUAL;
+terminal IGUAL, DIFERENTE, MENOR, MAYOR;
+
+// Operadores lógicos
+terminal AND, OR, NOT;
+
+// Literales e identificadores
+terminal String FLOTANTE, ENTERO, CHAR_LIT, STRING_LIT, ID;
+
+// No terminal inicial
+non terminal inicio;
+
+// Símbolo de arranque
+start with inicio;
+
+// Producción vacía para la fase de análisis léxico
+inicio ::= ;

@@ -38,7 +38,6 @@ import java_cup.runtime.Symbol;
      */
     private Symbol token(int tipo) {
         return token(tipo, yytext());
-    
     }
 
     /*

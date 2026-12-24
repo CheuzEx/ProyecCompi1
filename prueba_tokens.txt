@@ -1,0 +1,12 @@
+glob loc gift navidad coal
+if elif else loop exit when end
+switch case default return break
+show get pot mod
+int float boolean char string true false
+» є э ¿ ? ʃ ʅ , Ͱ
+++ -- // + - * /
+<= >= == != < >
+λ θ Σ
+3.14 42 'a' "Hola" variable_1
+| Comentario de una línea
+¡ Comentario de varias líneas !
