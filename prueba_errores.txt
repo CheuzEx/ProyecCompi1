@@ -1,0 +1,13 @@
+loc int edad Ͱ 20 »
+@ texto incorrecto
+show є edad э »
+123abc
+show є edad э »
+1.2.3
+show є edad э »
+'ab'
+show є edad э »
+"Cadena sin cerrar
+show є edad э »
+¡ Comentario sin cerrar
+show є edad э »

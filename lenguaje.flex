@@ -37,7 +37,7 @@ import java_cup.runtime.Symbol;
      * Restricciones: el lexema se puede consultar con yytext() justo después del token.
      */
     private Symbol token(int tipo) {
-        return new Symbol(tipo, yyline + 1, yycolumn + 1);
+        return token(tipo, yytext());
     }
 
     /*
